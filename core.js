@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const D = window.DATA;
-  const KEY = 'lernstar-m3-v1';
+  const KEY = 'lernstar-usability-b-v1';
 
   const App = (window.App = { views: {}, act: {}, inp: {}, after: {} });
 
@@ -258,6 +258,7 @@
     const view = App.views[r] || App.views[''];
     const role = r.split('/')[0];
     const root = document.getElementById('app');
+    if (App.beforeRender) App.beforeRender(r);
     const html = view(r);
     let out;
     if (role === 's') out = studentShell(html, r);
@@ -272,6 +273,7 @@
     document.documentElement.lang = s.lang;
     const sc = document.querySelector('.scrollkeep'); /* unused hook */
     if (App.after[r]) App.after[r]();
+    if (App.enhance) App.enhance(r);
     App.save();
     if (App._noScroll) { App._noScroll = false; } else window.scrollTo(0, 0);
   };
